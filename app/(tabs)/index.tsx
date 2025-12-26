@@ -59,12 +59,6 @@ export default function HomeScreen() {
               onToggle={(index) => toggleDay(habit.id, index)}
             />
           </View>
-          <TouchableOpacity 
-            onPress={() => toggleDay(habit.id, 29)}
-            style={[styles.checkInButton, { backgroundColor: habit.color }]}
-          >
-            <Text style={styles.checkInButtonText}>+ Check-in</Text>
-          </TouchableOpacity>
         </View>
       ))}
     </ScrollView>
@@ -138,14 +132,5 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#e6edf3',
     marginBottom: 12,
-  },
-  checkInButton: {
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 20,
-  },
-  checkInButtonText: {
-    color: '#ffffff',
-    fontWeight: 'bold',
   },
 });
