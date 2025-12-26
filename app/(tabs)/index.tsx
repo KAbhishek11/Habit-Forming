@@ -31,7 +31,7 @@ export default function HomeScreen() {
   const completedToday = habits.filter(h => h.data[29]).length;
 
   return (
-    <ScrollView style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.titleRow}>
           <Text style={styles.title}>My Habits</Text>
@@ -57,30 +57,35 @@ export default function HomeScreen() {
           </View>
         </View>
       </View>
+      
+      <ScrollView 
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+      >
+        <TouchableOpacity style={styles.createButton}>
+          <Text style={styles.createButtonText}>+ Create New Habit</Text>
+        </TouchableOpacity>
 
-      <TouchableOpacity style={styles.createButton}>
-        <Text style={styles.createButtonText}>+ Create New Habit</Text>
-      </TouchableOpacity>
-
-      {habits.map(habit => {
-        const daysDone = habit.data.filter(Boolean).length;
-        return (
-          <View key={habit.id} style={styles.habitCard}>
-            <View style={styles.habitInfo}>
-              <View style={styles.habitHeaderRow}>
-                <Text style={styles.habitName}>{habit.name}</Text>
-                <Text style={styles.daysDoneText}>{daysDone} days done</Text>
+        {habits.map(habit => {
+          const daysDone = habit.data.filter(Boolean).length;
+          return (
+            <View key={habit.id} style={styles.habitCard}>
+              <View style={styles.habitInfo}>
+                <View style={styles.habitHeaderRow}>
+                  <Text style={styles.habitName}>{habit.name}</Text>
+                  <Text style={styles.daysDoneText}>{daysDone} days done</Text>
+                </View>
+                <ContributionGrid
+                  data={habit.data}
+                  color={habit.color}
+                  onToggle={(index) => toggleDay(habit.id, index)}
+                />
               </View>
-              <ContributionGrid
-                data={habit.data}
-                color={habit.color}
-                onToggle={(index) => toggleDay(habit.id, index)}
-              />
             </View>
-          </View>
-        );
-      })}
-    </ScrollView>
+          );
+        })}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -92,6 +97,16 @@ const styles = StyleSheet.create({
   header: {
     padding: 24,
     paddingTop: 60,
+    backgroundColor: '#010409',
+    borderBottomWidth: 1,
+    borderBottomColor: '#30363d',
+    zIndex: 10,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: 40,
   },
   title: {
     fontSize: 28,
