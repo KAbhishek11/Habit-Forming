@@ -3,6 +3,7 @@ import { StyleSheet, ScrollView, View, Text, TouchableOpacity } from 'react-nati
 import { useRouter } from 'expo-router';
 import ContributionGrid from '@/components/ContributionGrid';
 import { IconSymbol } from '@/components/ui/IconSymbol';
+import AddHabitModal from '@/components/AddHabitModal';
 
 const INITIAL_HABITS = [
   { id: '1', name: 'Exercise', color: '#238636', data: Array(30).fill(false) },
@@ -13,6 +14,7 @@ const INITIAL_HABITS = [
 
 export default function HomeScreen() {
   const [habits, setHabits] = useState(INITIAL_HABITS);
+  const [isModalVisible, setIsModalVisible] = useState(false);
   const router = useRouter();
 
   const toggleDay = (habitId: string, dayIndex: number) => {
@@ -28,10 +30,21 @@ export default function HomeScreen() {
     );
   };
 
+  const addHabit = (newHabit: { name: string, color: string }) => {
+    const habit = {
+      id: Date.now().toString(),
+      name: newHabit.name,
+      color: newHabit.color,
+      data: Array(30).fill(false),
+    };
+    setHabits([...habits, habit]);
+  };
+
   const completedToday = habits.filter(h => h.data[29]).length;
 
   return (
     <View style={styles.container}>
+      {/* ... header */}
       <View style={styles.header}>
         <View style={styles.titleRow}>
           <Text style={styles.title}>My Habits</Text>
@@ -40,7 +53,7 @@ export default function HomeScreen() {
             style={styles.profileIconButton}
           >
             <View style={styles.profileIcon}>
-              <IconSymbol name="person.crop.circle.fill" size={32} color="#388bfd" />
+              <IconSymbol name="account-circle" size={32} color="#388bfd" />
             </View>
           </TouchableOpacity>
         </View>
@@ -96,9 +109,18 @@ export default function HomeScreen() {
         })}
       </ScrollView>
 
-      <TouchableOpacity style={styles.fab}>
-        <IconSymbol name="plus" size={24} color="#ffffff" />
+      <TouchableOpacity 
+        style={styles.fab}
+        onPress={() => setIsModalVisible(true)}
+      >
+        <IconSymbol name="add" size={24} color="#ffffff" />
       </TouchableOpacity>
+
+      <AddHabitModal
+        isVisible={isModalVisible}
+        onClose={() => setIsModalVisible(false)}
+        onAdd={addHabit}
+      />
     </View>
   );
 }
