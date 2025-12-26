@@ -28,12 +28,13 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    width: 140, // 5 squares * (24+4)
+    width: '100%',
+    justifyContent: 'space-between',
   },
   square: {
-    width: 24,
-    height: 24,
-    margin: 2,
+    width: '12%', // Roughly 7-8 squares per row
+    aspectRatio: 1,
+    marginVertical: 4,
     borderRadius: 4,
     borderWidth: 1,
     borderColor: '#30363d',
