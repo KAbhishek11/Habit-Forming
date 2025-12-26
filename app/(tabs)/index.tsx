@@ -63,17 +63,32 @@ export default function HomeScreen() {
         contentContainerStyle={styles.scrollContent}
       >
         <TouchableOpacity style={styles.createButton}>
-          <Text style={styles.createButtonText}>+ Create New Habit</Text>
+          <IconSymbol name="plus" size={16} color="#388bfd" />
+          <Text style={[styles.createButtonText, { marginLeft: 8 }]}>Create New Habit</Text>
         </TouchableOpacity>
 
         {habits.map(habit => {
           const daysDone = habit.data.filter(Boolean).length;
+          const habitIcons: { [key: string]: string } = {
+            'Exercise': 'figure.run',
+            'Reading': 'book.fill',
+            'Meditation': 'brain.head.profile',
+            'Hydration': 'drop.fill'
+          };
+          const iconName = habitIcons[habit.name] || 'star.fill';
+          
           return (
             <View key={habit.id} style={styles.habitCard}>
               <View style={styles.habitInfo}>
                 <View style={styles.habitHeaderRow}>
-                  <Text style={styles.habitName}>{habit.name}</Text>
-                  <Text style={styles.daysDoneText}>{daysDone} days done</Text>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <IconSymbol name={iconName as any} size={20} color={habit.color} />
+                    <Text style={[styles.habitName, { marginLeft: 10 }]}>{habit.name}</Text>
+                  </View>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <IconSymbol name="checkmark.circle.fill" size={14} color="#8d96a0" />
+                    <Text style={[styles.daysDoneText, { marginLeft: 4 }]}>{daysDone} days done</Text>
+                  </View>
                 </View>
                 <ContributionGrid
                   data={habit.data}
@@ -159,7 +174,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#30363d',
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
   },
   createButtonText: {
     color: '#388bfd',
