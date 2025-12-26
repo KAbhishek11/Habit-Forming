@@ -29,12 +29,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     width: '100%',
-    justifyContent: 'space-between',
+    gap: 6,
   },
   square: {
-    width: '12%', // Roughly 7-8 squares per row
-    aspectRatio: 1,
-    marginVertical: 4,
+    width: 24, 
+    height: 24,
     borderRadius: 4,
     borderWidth: 1,
     borderColor: '#30363d',
