@@ -53,7 +53,7 @@ export default function HomeScreen() {
             style={styles.profileIconButton}
           >
             <View style={styles.profileIcon}>
-              <IconSymbol name="account-circle" size={32} color="#388bfd" />
+              <IconSymbol name="person.crop.circle.fill" size={32} color="#388bfd" />
             </View>
           </TouchableOpacity>
         </View>
