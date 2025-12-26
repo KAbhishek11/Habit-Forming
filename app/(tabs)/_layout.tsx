@@ -14,16 +14,20 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: '#388bfd',
+        tabBarInactiveTintColor: '#8d96a0',
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarBackground: TabBarBackground,
         tabBarStyle: Platform.select({
           ios: {
-            // Use a transparent background on iOS to show the blur effect
             position: 'absolute',
+            backgroundColor: '#0d1117',
           },
-          default: {},
+          default: {
+            backgroundColor: '#0d1117',
+            borderTopColor: '#30363d',
+          },
         }),
       }}>
       <Tabs.Screen

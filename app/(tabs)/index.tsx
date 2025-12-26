@@ -1,80 +1,151 @@
-import { Image } from "expo-image";
-import { Platform, StyleSheet } from "react-native";
+import React, { useState } from 'react';
+import { StyleSheet, ScrollView, View, Text, TouchableOpacity } from 'react-native';
+import ContributionGrid from '@/components/ContributionGrid';
 
-import { HelloWave } from "@/components/HelloWave";
-import ParallaxScrollView from "@/components/ParallaxScrollView";
-import { ThemedText } from "@/components/ThemedText";
-import { ThemedView } from "@/components/ThemedView";
+const INITIAL_HABITS = [
+  { id: '1', name: 'Exercise', color: '#238636', data: Array(30).fill(false) },
+  { id: '2', name: 'Reading', color: '#bc8cff', data: Array(30).fill(false) },
+  { id: '3', name: 'Meditation', color: '#3fb950', data: Array(30).fill(false) },
+  { id: '4', name: 'Hydration', color: '#388bfd', data: Array(30).fill(false) },
+];
 
 export default function HomeScreen() {
+  const [habits, setHabits] = useState(INITIAL_HABITS);
+
+  const toggleDay = (habitId: string, dayIndex: number) => {
+    setHabits(prevHabits =>
+      prevHabits.map(habit =>
+        habit.id === habitId
+          ? {
+              ...habit,
+              data: habit.data.map((d, i) => (i === dayIndex ? !d : d)),
+            }
+          : habit
+      )
+    );
+  };
+
+  const completedToday = habits.filter(h => h.data[29]).length;
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
-      headerImage={
-        <Image
-          source={require("@/assets/images/partial-react-logo.png")}
-          style={styles.reactLogo}
-        />
-      }
-    >
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Replit + Expo</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit{" "}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText>{" "}
-          to see changes. Press{" "}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: "cmd + d",
-              android: "cmd + m",
-              web: "F12",
-            })}
-          </ThemedText>{" "}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">
-            npm run reset-project
-          </ThemedText>{" "}
-          to get a fresh <ThemedText type="defaultSemiBold">app</ThemedText>{" "}
-          directory. This will move the current{" "}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{" "}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <ScrollView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>My Habits</Text>
+        <Text style={styles.subtitle}>Build routines that will lead you to success</Text>
+        
+        <View style={styles.statsRow}>
+          <View style={styles.statBox}>
+            <Text style={[styles.statValue, { color: '#388bfd' }]}>{habits.length}</Text>
+            <Text style={styles.statLabel}>Total Habits</Text>
+          </View>
+          <View style={styles.statBox}>
+            <Text style={[styles.statValue, { color: '#3fb950' }]}>{completedToday}</Text>
+            <Text style={styles.statLabel}>Completed Today</Text>
+          </View>
+        </View>
+      </View>
+
+      <TouchableOpacity style={styles.createButton}>
+        <Text style={styles.createButtonText}>+ Create New Habit</Text>
+      </TouchableOpacity>
+
+      {habits.map(habit => (
+        <View key={habit.id} style={styles.habitCard}>
+          <View style={styles.habitInfo}>
+            <Text style={styles.habitName}>{habit.name}</Text>
+            <ContributionGrid
+              data={habit.data}
+              color={habit.color}
+              onToggle={(index) => toggleDay(habit.id, index)}
+            />
+          </View>
+          <TouchableOpacity 
+            onPress={() => toggleDay(habit.id, 29)}
+            style={[styles.checkInButton, { backgroundColor: habit.color }]}
+          >
+            <Text style={styles.checkInButtonText}>+ Check-in</Text>
+          </TouchableOpacity>
+        </View>
+      ))}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: '#010409',
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  header: {
+    padding: 24,
+    paddingTop: 60,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: "absolute",
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#e6edf3',
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#8d96a0',
+    marginTop: 8,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    marginTop: 20,
+    gap: 20,
+  },
+  statBox: {
+    flex: 1,
+  },
+  statValue: {
+    fontSize: 24,
+    fontWeight: 'bold',
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#8d96a0',
+  },
+  createButton: {
+    margin: 16,
+    padding: 16,
+    backgroundColor: '#161b22',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#30363d',
+    alignItems: 'center',
+  },
+  createButtonText: {
+    color: '#388bfd',
+    fontWeight: '600',
+  },
+  habitCard: {
+    margin: 16,
+    padding: 20,
+    backgroundColor: '#0d1117',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#30363d',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  habitInfo: {
+    flex: 1,
+  },
+  habitName: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#e6edf3',
+    marginBottom: 12,
+  },
+  checkInButton: {
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    borderRadius: 20,
+  },
+  checkInButtonText: {
+    color: '#ffffff',
+    fontWeight: 'bold',
   },
 });
