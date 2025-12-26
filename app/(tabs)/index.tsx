@@ -49,18 +49,24 @@ export default function HomeScreen() {
         <Text style={styles.createButtonText}>+ Create New Habit</Text>
       </TouchableOpacity>
 
-      {habits.map(habit => (
-        <View key={habit.id} style={styles.habitCard}>
-          <View style={styles.habitInfo}>
-            <Text style={styles.habitName}>{habit.name}</Text>
-            <ContributionGrid
-              data={habit.data}
-              color={habit.color}
-              onToggle={(index) => toggleDay(habit.id, index)}
-            />
+      {habits.map(habit => {
+        const daysDone = habit.data.filter(Boolean).length;
+        return (
+          <View key={habit.id} style={styles.habitCard}>
+            <View style={styles.habitInfo}>
+              <View style={styles.habitHeaderRow}>
+                <Text style={styles.habitName}>{habit.name}</Text>
+                <Text style={styles.daysDoneText}>{daysDone} days done</Text>
+              </View>
+              <ContributionGrid
+                data={habit.data}
+                color={habit.color}
+                onToggle={(index) => toggleDay(habit.id, index)}
+              />
+            </View>
           </View>
-        </View>
-      ))}
+        );
+      })}
     </ScrollView>
   );
 }
@@ -131,6 +137,16 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     color: '#e6edf3',
+  },
+  habitHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 12,
+  },
+  daysDoneText: {
+    fontSize: 12,
+    color: '#8d96a0',
+    fontWeight: '500',
   },
 });
