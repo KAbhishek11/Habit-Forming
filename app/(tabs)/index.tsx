@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { StyleSheet, ScrollView, View, Text, TouchableOpacity } from 'react-native';
+import { useRouter } from 'expo-router';
 import ContributionGrid from '@/components/ContributionGrid';
+import { IconSymbol } from '@/components/ui/IconSymbol';
 
 const INITIAL_HABITS = [
   { id: '1', name: 'Exercise', color: '#238636', data: Array(30).fill(false) },
@@ -11,6 +13,7 @@ const INITIAL_HABITS = [
 
 export default function HomeScreen() {
   const [habits, setHabits] = useState(INITIAL_HABITS);
+  const router = useRouter();
 
   const toggleDay = (habitId: string, dayIndex: number) => {
     setHabits(prevHabits =>
@@ -30,7 +33,17 @@ export default function HomeScreen() {
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>My Habits</Text>
+        <View style={styles.titleRow}>
+          <Text style={styles.title}>My Habits</Text>
+          <TouchableOpacity 
+            onPress={() => router.push('/profile')}
+            style={styles.profileIconButton}
+          >
+            <View style={styles.profileIcon}>
+              <IconSymbol name="person.crop.circle.fill" size={32} color="#388bfd" />
+            </View>
+          </TouchableOpacity>
+        </View>
         <Text style={styles.subtitle}>Build routines that will lead you to success</Text>
         
         <View style={styles.statsRow}>
@@ -84,6 +97,24 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: 'bold',
     color: '#e6edf3',
+  },
+  titleRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  profileIconButton: {
+    padding: 4,
+  },
+  profileIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#161b22',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: '#30363d',
   },
   subtitle: {
     fontSize: 14,
