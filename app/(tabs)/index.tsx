@@ -62,11 +62,6 @@ export default function HomeScreen() {
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
       >
-        <TouchableOpacity style={styles.createButton}>
-          <IconSymbol name="plus" size={16} color="#388bfd" />
-          <Text style={[styles.createButtonText, { marginLeft: 8 }]}>Create New Habit</Text>
-        </TouchableOpacity>
-
         {habits.map(habit => {
           const daysDone = habit.data.filter(Boolean).length;
           const habitIcons: { [key: string]: string } = {
@@ -100,6 +95,10 @@ export default function HomeScreen() {
           );
         })}
       </ScrollView>
+
+      <TouchableOpacity style={styles.fab}>
+        <IconSymbol name="plus" size={24} color="#ffffff" />
+      </TouchableOpacity>
     </View>
   );
 }
@@ -167,20 +166,22 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#8d96a0',
   },
-  createButton: {
-    margin: 16,
-    padding: 16,
-    backgroundColor: '#161b22',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#30363d',
-    flexDirection: 'row',
+  fab: {
+    position: 'absolute',
+    right: 20,
+    bottom: 20,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: '#238636',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  createButtonText: {
-    color: '#388bfd',
-    fontWeight: '600',
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    zIndex: 100,
   },
   habitCard: {
     margin: 16,
