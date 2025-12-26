@@ -78,12 +78,12 @@ export default function HomeScreen() {
         {habits.map(habit => {
           const daysDone = habit.data.filter(Boolean).length;
           const habitIcons: { [key: string]: string } = {
-            'Exercise': 'directions-run',
-            'Reading': 'menu-book',
-            'Meditation': 'psychology',
-            'Hydration': 'water-drop'
+            'Exercise': 'figure.run',
+            'Reading': 'book.fill',
+            'Meditation': 'brain.head.profile',
+            'Hydration': 'drop.fill'
           };
-          const iconName = habitIcons[habit.name] || 'star';
+          const iconName = habitIcons[habit.name] || 'star.fill';
           
           return (
             <View key={habit.id} style={styles.habitCard}>
@@ -94,7 +94,7 @@ export default function HomeScreen() {
                     <Text style={[styles.habitName, { marginLeft: 12 }]}>{habit.name}</Text>
                   </View>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <IconSymbol name="check-circle" size={16} color="#8d96a0" />
+                    <IconSymbol name="checkmark.circle.fill" size={16} color="#8d96a0" />
                     <Text style={[styles.daysDoneText, { marginLeft: 6 }]}>{daysDone} days done</Text>
                   </View>
                 </View>
@@ -113,7 +113,7 @@ export default function HomeScreen() {
         style={styles.fab}
         onPress={() => setIsModalVisible(true)}
       >
-        <IconSymbol name="add" size={24} color="#ffffff" />
+        <IconSymbol name="plus" size={24} color="#ffffff" />
       </TouchableOpacity>
 
       <AddHabitModal

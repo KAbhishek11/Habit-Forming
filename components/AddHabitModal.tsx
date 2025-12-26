@@ -34,7 +34,7 @@ export default function AddHabitModal({ isVisible, onClose, onAdd }: AddHabitMod
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>New Habit</Text>
             <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-              <IconSymbol name={"add" as any} size={24} color="#8d96a0" style={{ transform: [{ rotate: '45deg' }] }} />
+              <IconSymbol name="plus" size={24} color="#8d96a0" style={{ transform: [{ rotate: '45deg' }] }} />
             </TouchableOpacity>
           </View>
 
